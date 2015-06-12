@@ -3,6 +3,7 @@
             Dim strCONN As String = "Data Source=" & dbSERVER & ";Initial Catalog=" & dbDATABASE & ";User ID=" & dbUSERNAME & ";Password=" & dbPASSWORD
 
 2] Connect and open the database
+
             Dim sqlConn As New SqlConnection(strCONN)
             sqlConn.Open()
 
@@ -17,6 +18,7 @@
             Dim sqlScript As String = reader.ReadToEnd()
 
 5] Commands in VB.net do not recognize the keyword "GO" and must be replaced with a semi colon ";"
+
             sqlScript = sqlScript.Replace("GO", ";")
 
 6] Execute the script
@@ -26,6 +28,7 @@
             command.ExecuteNonQuery()
 
 7] Dispose of our connection
+
             sqlConn.Close()
             sqlConn = Nothing
 
